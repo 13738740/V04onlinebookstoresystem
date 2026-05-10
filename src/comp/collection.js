@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-// I recommend creating a collection.css, but you can add this to home.css
 import './collection.css'; 
 
 const FIREBASE_INVENTORY_URL = 'https://inventory-aff70-default-rtdb.firebaseio.com/BookDetail.json';

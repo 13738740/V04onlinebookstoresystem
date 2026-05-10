@@ -79,11 +79,10 @@
 .header .mid_header .user-actions {
     display: flex;
     align-items: center;
-    gap: 15px; /* Adds consistent spacing between buttons */
+    gap: 15px; 
     margin-right: 30px;
 }
 
-/* Base style for Login/Logout Buttons (Assuming they render as buttons) */
 .header .mid_header .user-actions button {
     padding: 10px 20px;
     font-size: 18px;
@@ -95,9 +94,8 @@
     background-color: #800517;
 }
 
-/* Specific styling for the Profile Area */
 .header .mid_header .user-actions .profile-area {
-    position: relative; /* Necessary for the popup to align correctly */
+    position: relative; 
 }
 
 .header .mid_header .user-actions .profile-btn {
@@ -114,19 +112,17 @@
     transition: color 0.3s;
 }
 
-/* Making the Profile Icon larger */
 .header .mid_header .user-actions .profile-icon {
-    font-size: 35px; /* Adjust this to make the icon bigger */
+    font-size: 35px; 
 }
 
 .header .mid_header .user-actions .profile-btn:hover .profile-icon {
-    color: #cd1e76; /* Matches your pink/magenta hover theme */
+    color: #cd1e76; 
 }
 
-/* The Popup Menu (The box that appears when clicking profile) */
 .header .mid_header .user-actions .profile-popup {
     position: absolute;
-    top: 110%; /* Sits right below the icon */
+    top: 110%; 
     right: 0;
     background-color: white;
     min-width: 200px;
@@ -138,13 +134,11 @@
     animation: fadeIn 0.2s ease-out;
 }
 
-/* Animation for the popup */
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(-10px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Adjusting Login/Logout buttons if they are separate components */
 .header .mid_header .user-actions .login-btn {
     background-color: #4E6172;
     color: white;
@@ -154,48 +148,87 @@
     background-color: #8F3B1B; 
     color: white;
 }
-.header .last_header{
+
+.header .last_header {
     width: 100%;
-    padding: 10px 10px;
+    padding: 10px 40px 0 40px; 
     display: flex;
-    background: #f5f5dc;
+    background: #4b3621; 
     justify-content: center;
+    border-bottom: 2px solid #d6bea8; 
 }
-.header .last_header .nav{
-    margin-top: 15px;
+
+.header .last_header .nav {
     background: none;
 }
-.header .last_header .nav ul{
+
+.header .last_header .nav ul {
     display: flex;
+    align-items: flex-end; 
     background: none;
+    gap: 5px; 
 }
-.header .last_header .nav ul li{
-    justify-content: center;
+
+.header .last_header .nav ul li {
     list-style: none;
-    margin-right: 80px;
     background: none;
-    font-size: 25px;
-    cursor: pointer;
-    font-weight: bold;
 }
-.header .last_header .nav ul li .link{
-    margin-right: 20px;
+
+.header .last_header .nav ul li .link {
+    display: inline-block;
+    padding: 12px 30px;
     text-decoration: none;
-    background: none;
-    color: #483c32;
+    color: #f5f5dc;
+    font-size: 20px;
     font-weight: 600;
-    transition: 0.5s;
+    transition: 0.3s;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    background: transparent;
 }
-.header .last_header .nav ul li .link:hover{
-    color: #847262;
+
+.header .last_header .nav ul li .link:hover:not(.active) {
+    background: rgba(214, 190, 168, 0.2);
+    color: #d6bea8;
 }
-/* This applies the Top Header color to the entire page background */
+
+.header .last_header .nav ul li .link.active {
+    background-color: #d6bea8; 
+    color: #4b3621; 
+    position: relative;
+    border: none;
+    margin-bottom: -2px; 
+    z-index: 1;
+}
+
+.header .last_header .nav ul li .link.active::before,
+.header .last_header .nav ul li .link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 15px;
+    height: 15px;
+    background: transparent;
+    pointer-events: none;
+}
+
+.header .last_header .nav ul li .link.active::before {
+    left: -15px;
+    border-bottom-right-radius: 15px;
+    box-shadow: 5px 5px 0 5px #d6bea8; 
+}
+
+.header .last_header .nav ul li .link.active::after {
+    right: -15px;
+    border-bottom-left-radius: 15px;
+    box-shadow: -5px 5px 0 5px #d6bea8;
+}
+
 body {
     background-color: #d6bea8; 
     min-height: 100vh;
 }
 
-/* OR, if you only want it directly under the header but not the whole page */
-.shop-page-layout, .main-content, .admin-container , .collection-page, .about-page, .home {
+.shop-page-layout, .main-content, .collection-page, .about-page, .home {
     background-color: #d6bea8;
 }

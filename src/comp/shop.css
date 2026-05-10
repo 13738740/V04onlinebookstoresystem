@@ -1,149 +1,136 @@
+/* --- Main Layout --- */
 .shop-page-layout {
     display: flex;
-    background-color: #d8caaf; /* Matches your body background */
     min-height: 100vh;
+    padding-top: 20px;
+    background-color: #F9F7F3; /* Matches your light academic theme */
+    gap: 20px;
 }
 
-.main-content {
-    flex: 3; /* Takes up 75% of the width */
-    padding: 20px;
+.shop-main-content {
+    flex: 3;
+    padding: 0 40px;
 }
 
-.content-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 60px;
-    margin-bottom: 20px;
+/* --- Book Grid & Cards --- */
+.shop-display-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
 }
 
-.section-title {
-    color: #4b3621;
-    font-size: 28px;
-}
-.shop .display2 {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-}
-.shop .display2 .item2 {
-    justify-content: center;
-    width: 300px;
-    height: fit-content;
-    background: #f6f7f8;
-    border-radius: 10px;
-    padding: 20px;
-    margin: 20px;
-    font-size: 20px;
-}
-.shop .display2 .item2 .book-info {
-    margin-bottom: 10px;
-    color: #4b3621;
-}
-.shop .display2 .item2 .link, 
-.item2 .book-info .link {
-    background-color: #b87333; /* Your copper/bronze color */
-    color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 10px 20px;
-    font-weight: 600;
-    transition: background-color 0.3s ease;
-}
-
-.view-all-btn {
-    background-color: #c3b091; /* Olive green from your profile btn */
-    color: #483c32;
-    padding: 8px 15px;
-    border-radius: 5px;
-    border: none;
-    cursor: pointer;
-}
-
-/* Sidebar Styling */
-.cart-sidebar {
-    flex: 1; /* Takes up 25% of the width */
-    background-color: #F5F1E9; /* Beige card color */
-    border-left: 2px solid #D6BEA8;
-    padding: 30px 20px;
-    height: 100vh;
-    position: sticky;
-    top: 0;
+.shop-book-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease;
     display: flex;
     flex-direction: column;
 }
 
-.cart-sidebar h3 {
-    color: #4b3621;
-    border-bottom: 2px solid #D6BEA8;
-    padding-bottom: 10px;
-    margin-bottom: 20px;
-}
-
-.sidebar-cart-item .item-info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center; /* Keeps text and button level */
+.shop-book-img {
     width: 100%;
+    height: fit-content;
+    object-fit: cover;
 }
 
-.cart-text {
+.shop-book-info {
     display: flex;
-    flex-direction: column; /* Stacks name and price linearly */
-    flex-grow: 1;
+    flex-direction: column;
+    align-items: center; 
+    padding: 15px;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
 }
 
-.remove-btn {
-    background: none;
+.shop-add-btn {
+    width: 140px; 
+    max-width: 140px;
+    min-width: 140px;
+    height: 40px;
+    flex: none; 
+    
+    margin: 10px auto;
+    background-color: #4b3621;
+    color: #F9F7F3;
     border: none;
-    color: #888;
-    font-size: 24px;
-    font-weight: bold;
+    border-radius: 4px;
     cursor: pointer;
-    padding: 0 5px;
-    margin-left: 10px;
-    transition: color 0.2s;
-    line-height: 1;
+    display: block;
+    transition: background-color 0.3s ease;
 }
 
-.remove-btn:hover {
-    color: #8F3B1B; /* Matches your dark rust/red theme on hover */
+.shop-add-btn:hover {
+    background-color: #6d4f31;
+    width: 140px !important; 
 }
 
-.cart-footer {
-    margin-top: auto;
-    padding-top: 20px;
-    border-top: 2px solid #D6BEA8;
+.cart-sidebar {
+    flex: 1;
+    background: white;
+    margin: 0 20px 20px 0;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+    position: sticky;
+    top: 100px;
 }
 
-.total {
-    font-size: 20px;
-    font-weight: bold;
-    color: #4b3621;
+.cart-items-container {
+    flex-grow: 1;
+    overflow-y: auto;
     margin-bottom: 15px;
 }
 
+.sidebar-cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-footer {
+    border-top: 2px solid #eee;
+    padding-top: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.total-row {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #4b3621;
+}
+
 .checkout-btn {
-    width: 100%;
-    padding: 15px;
-    background-color: #AD6B4B; /* Brown button color */
+    background-color: #27ae60;
     color: white;
     border: none;
-    border-radius: 8px;
+    padding: 12px 24px;
+    border-radius: 5px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    transition: opacity 0.2s;
 }
 
 .checkout-btn:hover {
-    background-color: #8F3B1B;
+    opacity: 0.9;
 }
 
 .status-banner {
-    background-color: #82896E;
-    color: white;
+    background-color: #d4edda;
+    color: #155724;
     padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 20px;
     text-align: center;
-    border-radius: 5px;
-    margin: 0 60px 20px 60px;
 }

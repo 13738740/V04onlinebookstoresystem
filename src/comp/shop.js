@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ref, onValue, update } from "firebase/database";
-import emailjs from '@emailjs/browser';
+import { useAuth0 } from '@auth0/auth0-react';
+import { useSearch } from '../contexts/SearchContext';
 import { db } from './firebase';
 import './shop.css';
 
 const Shop = () => {
+    const { user, isAuthenticated, loginWithRedirect } = useAuth0();
+    const { search } = useSearch();
     const [books, setBooks] = useState([]);
     const [cart, setCart] = useState([]);
     const [statusMessage, setStatusMessage] = useState("");
@@ -15,7 +18,6 @@ const Shop = () => {
     const queryParams = new URLSearchParams(location.search);
     const linkedBookId = queryParams.get('id');
 
-    // 1. Fetch Books from Firebase
     useEffect(() => {
         const booksRef = ref(db, 'BookDetail'); 
         onValue(booksRef, (snapshot) => {
@@ -27,102 +29,114 @@ const Shop = () => {
         });
     }, []);
 
-    // 2. Logic to filter for a single linked book OR show all
-    const displayBooks = linkedBookId 
-        ? books.filter(book => book.id === linkedBookId) 
-        : books;
+    const displayBooks = books.filter(book => {
+        if (linkedBookId && book.id !== linkedBookId) return false;
+        const searchTerm = (search || '').toLowerCase();
+        return (
+            book.Book?.toLowerCase().includes(searchTerm) ||
+            book.Author?.toLowerCase().includes(searchTerm) ||
+            book.ISBN?.toLowerCase().includes(searchTerm)
+        );
+    });
 
     const addToCart = (book) => {
-        const cartCount = cart.filter(item => item.id === book.id).length;
-        if (book.Stock > cartCount) {
-            setCart([...cart, book]);
-            setStatusMessage(`${book.Book} added to cart!`);
-            setTimeout(() => setStatusMessage(""), 2000);
-        } else {
-            alert("Limit reached based on current stock!");
-        }
+        setCart(prevCart => {
+            const existingItem = prevCart.find(item => item.id === book.id);
+            if (existingItem) {
+                if (existingItem.quantity < book.Stock) {
+                    return prevCart.map(item => 
+                        item.id === book.id ? { ...item, quantity: item.quantity + 1 } : item
+                    );
+                } else {
+                    alert("No more stock available!");
+                    return prevCart;
+                }
+            }
+            return [...prevCart, { ...book, quantity: 1 }];
+        });
+        setStatusMessage(`${book.Book} added!`);
+        setTimeout(() => setStatusMessage(""), 2000);
+    };
+
+    const removeFromCart = (bookId) => {
+        setCart(prevCart => prevCart.filter(item => item.id !== bookId));
     };
 
     const handleCheckout = async () => {
+        if (!isAuthenticated) {
+            alert("Please login to complete your purchase.");
+            loginWithRedirect();
+            return;
+        }
+
         if (cart.length === 0) return;
+
+        const confirmPurchase = window.confirm("Confirm your purchase?");
+        if (!confirmPurchase) return;
+
         try {
             const updates = {};
             cart.forEach(item => {
-                updates[`/BookDetail/${item.id}/Stock`] = item.Stock - 1;
+                const newStock = Number(item.Stock) - item.quantity;
+                updates[`/BookDetail/${item.id}/Stock`] = newStock;
             });
+            
             await update(ref(db), updates);
             
-            // Trigger EmailJS here if configured
-            
-            setStatusMessage("Order confirmed! Check your email.");
+            // 2. Success UI
+            alert("Order Successful! Your books are on the way.");
+            setStatusMessage(`Order confirmed! Thank you.`);
             setCart([]);
+            
         } catch (error) {
-            setStatusMessage("Update failed.");
-            console.error(error);
+            console.error("Firebase Update Error:", error);
+            alert("Checkout failed. Please check your connection.");
         }
     };
 
     return (
         <div className="shop-page-layout">
-            {/* Left Side: Book Collection */}
-            <div className="main-content">
+            <div className="shop-main-content">
                 <div className="content-header">
-                    <h2 className="section-title">
-                        {linkedBookId ? "Selected Item" : "Books for You"}
-                    </h2>
-                    {linkedBookId && (
-                        <button className="view-all-btn" onClick={() => navigate('/shop')}>
-                            ← View All Books
-                        </button>
-                    )}
+                    <h2>{search ? `Search results for "${search}"` : "Our Collection"}</h2>
+                    {statusMessage && <div className="status-banner">{statusMessage}</div>}
                 </div>
-
-                {statusMessage && <div className="status-banner">{statusMessage}</div>}
-                
-                {/* Using the same grid class as Home for consistency */}
-                <div className="display2"> 
+                <div className="shop-display-grid"> 
                     {displayBooks.map(book => (
-                        <div key={book.id} className="item2">
-                            <div className="image-box">
-                                <img src={book.Cover} alt={book.Book} style={{ width: '20%', height: 'auto', objectFit: 'cover', marginBottom: 8 }} />
-                            </div>
-                            <div className="book-info">
+                        <div key={book.id} className="shop-book-card">
+                            <img src={book.Cover} alt={book.Book} className="shop-book-img" />
+                            <div className="shop-book-info">
                                 <h3>{book.Book}</h3>
-                                <p className="author">By: {book.Author}</p>
                                 <p className="price">${book.Price}</p>
-                            <button 
-                                className="link" 
-                                onClick={() => addToCart(book)} 
-                                disabled={book.Stock <= 0}>
-                                {book.Stock > 0 ? "Add to Cart" : "Sold Out"}
-                            </button>
+                                <button className="shop-add-btn" onClick={() => addToCart(book)}>
+                                    Add to Cart
+                                </button>
                             </div>
                         </div>
                     ))}
                 </div>
             </div>
 
-            {/* Right Side: Shopping Cart Sidebar */}
             <div className="cart-sidebar">
-                <h3>Your Shopping Cart</h3>
+                <h3>Shopping Cart ({cart.reduce((a, b) => a + b.quantity, 0)})</h3>
                 <div className="cart-items-container">
                     {cart.length === 0 ? (
                         <p className="empty-msg">Your cart is empty.</p>
                     ) : (
-                        cart.map((item, index) => (
-                            <div key={index} className="sidebar-cart-item">
+                        cart.map((item) => (
+                            <div key={item.id} className="sidebar-cart-item">
                                 <div className="item-info">
-                                    <span className="cart-book-name">{item.Book}</span>
-                                    <strong className="cart-book-price">${item.Price}</strong>
+                                    <span className="cart-book-name">{item.Book} x{item.quantity}</span>
                                 </div>
+                                <button onClick={() => removeFromCart(item.id)} className="remove-item">×</button>
                             </div>
                         ))
                     )}
                 </div>
                 {cart.length > 0 && (
                     <div className="cart-footer">
-                        <div className="total">
-                            Total: ${cart.reduce((acc, curr) => acc + parseFloat(curr.Price), 0).toFixed(2)}
+                        <div className="total-row">
+                            Total: ${cart.reduce((acc, curr) => acc + (parseFloat(curr.Price) * curr.quantity), 0).toFixed(2)}
                         </div>
                         <button className="checkout-btn" onClick={handleCheckout}>
                             Confirm Purchase

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
-import { db } from './firebase'; // Use your existing firebase config
+import { db } from './firebase';
 import { ref, push } from "firebase/database"; 
 import './admin.css';
 
@@ -9,7 +9,6 @@ const Admin = () => {
   const [form, setForm] = useState({ Book: '', Author: '', ISBN: '', Stock: '', Price: '', Cover: '' });
   const [error, setError] = useState(null);
 
-  // --- CHANGE THIS TO YOUR ACTUAL ADMIN EMAIL ---
   const ADMIN_EMAIL = "s1373874@live.hkmu.edu.hk"; 
 
   const handleChange = (e) => {
@@ -29,7 +28,6 @@ const Admin = () => {
     setError(null);
 
     try {
-      // Use the Firebase SDK to push to 'BookDetail'
       const booksRef = ref(db, 'BookDetail');
       await push(booksRef, {
         Book,
@@ -50,7 +48,6 @@ const Admin = () => {
 
   if (isLoading) return <div>Loading...</div>;
 
-  // VERIFICATION: Check if authenticated AND if email matches admin
   if (!isAuthenticated || user.email !== ADMIN_EMAIL) {
     return (
       <div className="admin-container">

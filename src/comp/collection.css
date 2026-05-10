@@ -1,4 +1,3 @@
-/* The Grid Container */
 .collection-page h2{
     color: #704214;
 }
@@ -7,13 +6,12 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 30px;
     padding: 20px;
-    align-items: start; /* Keeps rows level at the top */
+    align-items: start;
 }
 
-/* The Beige Box for each book */
 .collection-card {
-    background-color: #F5F1E9; /* Soft Beige color */
-    border: 1px solid #D6BEA8; /* Border matching your top header */
+    background-color: #F5F1E9; 
+    border: 1px solid #D6BEA8; 
     border-radius: 12px;
     padding: 20px;
     text-align: center;
@@ -22,26 +20,24 @@
     flex-direction: column;
 }
 
-/* Image Box Area */
 .collection-card .image-box {
-    background-color: #FFF; /* White background inside the beige box for the cover */
+    background-color: #FFF; 
     padding: 10px;
     border-radius: 8px;
     margin-bottom: 15px;
     display: flex;
     justify-content: center;
-    min-height: 200px; /* Ensures the box exists even if image is missing */
+    min-height: 200px; 
 }
 
 .collection-card img {
     width: 100%;
-    height: fit-content; /* As requested */
-    max-height: 300px; /* Prevents extremely long images from breaking the row */
+    height: fit-content;
+    max-height: 300px; 
     object-fit: contain;
     border-radius: 4px;
 }
 
-/* Text Styling */
 .collection-card h3 {
     color: #2F2E2D;
     font-size: 1.1rem;

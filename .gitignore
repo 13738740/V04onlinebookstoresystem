@@ -1,3 +1,5 @@
 node_modules
 echo "node_modules/"
 Vercel
+.vercel
+.env*.local

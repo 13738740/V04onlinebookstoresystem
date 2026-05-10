@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter } from 'react-router-dom';
+import { SearchProvider } from './contexts/SearchContext';
 import Rout from './comp/route';
 import Nav from './comp/nav';
-// Check if you are using @cometchat-pro/chat or @cometchat/chat-sdk-javascript
 import { CometChat } from '@cometchat-pro/chat'; 
 
 const appID = "16775565da8ee708c";
@@ -15,7 +15,6 @@ const appSetting = new CometChat.AppSettingsBuilder()
 
 function App() {
   useEffect(() => {
-    // Initialize CometChat once when the app loads
     CometChat.init(appID, appSetting).then(
       () => {
         console.log("CometChat initialization completed successfully");
@@ -27,11 +26,12 @@ function App() {
   }, []);
 
   return (
-    <BrowserRouter> {/* Ensure basename is set if your app is not served from root */}
-      <Nav />
-      {/* Ensure Rout is called without needing props if Shop handles its own data */}
-      <Rout /> 
-    </BrowserRouter>
+    <SearchProvider>
+      <BrowserRouter> 
+        <Nav />
+        <Rout /> 
+      </BrowserRouter>
+    </SearchProvider>
   );
 }
 

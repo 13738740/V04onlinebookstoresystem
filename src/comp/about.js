@@ -5,13 +5,10 @@ const About = () => {
   return (
     <div className="about-page">
       <div className="about-container">
-        {/* Header Section */}
         <header className="about-header">
           <h1>About the Project</h1>
           <p className="subtitle">Final Year Project | Computer Engineering</p>
         </header>
-
-        {/* Project Description */}
         <section className="about-section">
           <h2>Project Overview</h2>
           <p>
@@ -28,14 +25,13 @@ const About = () => {
                 <li><strong>Cloud Deployment:</strong> Building a modern React.js frontend and hosting the platform on a secure cloud infrastructure.</li>
             </ul>
         </section>
-        {/* Features Section */}
         <section className="about-section">
           <h2>Core Features</h2>
           <div className="features-grid">
-            {/* Feature 1 */}
-              {/*<h3>Live Chat</h3>*/}
-              {/*<p>Integrated real-time customer support powered by CometChat.</p>*/}
-            {/*</div>*/}
+            <div className="feature-item">
+              <h3>Live Chat</h3>
+              <p>Integrated real-time Group chat powered by CometChat.</p>
+            </div>
             <div className="feature-item">
               <h3>Inventory Management</h3>
               <p>Dynamic data synchronization using Firebase Realtime Database.</p>
@@ -47,7 +43,6 @@ const About = () => {
           </div>
         </section>
 
-        {/* Tech Stack */}
         <section className="about-section tech-stack">
           <h2>Technologies Used</h2>
           <div className="tech-tags">
@@ -55,11 +50,10 @@ const About = () => {
             <span>Firebase</span>
             <span>Auth0</span>
             <span>Vercel</span>
-            {/*<span>CometChat</span>*/}
+            <span>Cometchat</span>
           </div>
         </section>
 
-        {/* Developer Info */}
         <footer className="about-footer">
           <p>Developed by: <strong>Man Tsoi Yee 13738740</strong></p>
           <p>Academic Year: 2025 - 2026</p>
